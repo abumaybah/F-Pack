@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content="F-Pack - профессиональный фулфилмент-центр в Москве. Работаем с Wildberries, Ozon, Яндекс.Маркет, СберМегаМаркет. Обрабатываем до 4500 заказов в день. FBO и FBS." />
+        <meta name="keywords" content="фулфилмент Москва, F-Pack, FBO FBS, Wildberries фулфилмент, Ozon склад, упаковка товаров Москва, склад Московская область" />
+        <meta property="og:title" content="F-Pack - Фулфилмент в Москве" />
+        <meta property="og:description" content="Профессиональный фулфилмент для маркетплейсов. 5 лет на рынке, 99% точность сборки" />
+        <meta property="og:type" content="website" />
+        <title>F-Pack - Фулфилмент в Москве | FBO и FBS для маркетплейсов</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            :root {
+                --primary: #6366f1;
+                --primary-dark: #4f46e5;
+                --secondary: #ec4899;
+                --accent: #14b8a6;
+                --dark: #1e293b;
+                --light: #f8fafc;
+                --gray: #64748b;
+            }
+
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+                line-height: 1.6;
+                color: var(--dark);
+                overflow-x: hidden;
+            }
+
+            /* Header */
+            header {
+                position: fixed;
+                width: 100%;
+                top: 0;
+                z-index: 1000;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(10px);
+                box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+                transition: all 0.3s ease;
+            }
+
+            nav {
+                max-width: 1400px;
+                margin: 0 auto;
+                padding: 1.2rem 2rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .logo {
+                font-size: 2rem;
+                font-weight: 800;
+                background: linear-gradient(135deg, var(--primary), var(--secondary));
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+                text-decoration: none;
+                letter-spacing: -1px;
+            }
+
+            .nav-links {
+                display: flex;
+                gap: 2.5rem;
+                list-style: none;
+                align-items: center;
+            }
+
+            .nav-links a {
+                color: var(--dark);
+                text-decoration: none;
+                font-weight: 600;
+                transition: all 0.3s;
+                position: relative;
+            }
+
+            .nav-links a::after {
+                content: '';
+                position: absolute;
+                bottom: -5px;
+                left: 0;
+                width: 0;
+                height: 2px;
+                background: linear-gradient(90deg, var(--primary), var(--secondary));
+                transition: width 0.3s;
+            }
+
+            .nav-links a:hover::after {
+                width: 100%;
+            }
+
+            .cta-nav {
+                padding: 0.7rem 1.5rem;
+                background: linear-gradient(135deg, var(--primary), var(--secondary));
+                color: white !important;
+                border-radius: 30px;
+                transition: all 0.3s;
+            }
+
+            .cta-nav::after {
+                display: none;
+            }
+
+            .cta-nav:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+            }
+
+            .burger {
+                display: none;
+                flex-direction: column;
+                cursor: pointer;
+                gap: 5px;
+            }
+
+            .burger span {
+                width: 28px;
+                height: 3px;
+                background: var(--dark);
+                transition: all 0.3s;
+                border-radius: 2px;
+            }
+
+            /* Hero Section */
+            .hero {
+                margin-top: 80px;
+                min-height: 95vh;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+                display: flex;
+                align-items: center;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .hero::before {
+                content: '';
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+                animation: moveGrid 30s linear infinite;
+            }
+
+            @keyframes moveGrid {
+                0% {
+                    transform: translate(0, 0);
+                }
+                100% {
+                    transform: translate(40px, 40px);
+                }
+            }
+
+            .floating-shapes {
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                overflow: hidden;
+            }
+
+            .shape {
+                position: absolute;
+                background: rgba(255, 255, 255, 0.1);
+                border-radius: 50%;
+                animation: float 20s infinite ease-in-out;
+            }
+
+            .shape:nth-child(1) {
+                width: 100px;
+                height: 100px;
+                left: 10%;
+                top: 20%;
+                animation-delay: 0s;
+            }
+
+            .shape:nth-child(2) {
+                width: 150px;
+                height: 150px;
+                right: 15%;
+                top: 40%;
+                animation-delay: 2s;
+            }
+
+            .shape:nth-child(3) {
+                width: 80px;
+                height: 80px;
+                left: 60%;
+                bottom: 20%;
+                animation-delay: 4s;
+            }
+
+            @keyframes float {
+                0%,
+                100% {
+                    transform: translateY(0) rotate(0deg);
+                }
+                50% {
+                    transform: translateY(-30px) rotate(180deg);
+                }
+            }
+
+            .hero-content {
+                max-width: 1400px;
+                margin: 0 auto;
+                padding: 2rem;
+                position: relative;
+                z-index: 1;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 4rem;
+                align-items: center;
+            }
+
+            .hero-text h1 {
+                font-size: 4rem;
+                color: white;
+                margin-bottom: 1.5rem;
+                animation: fadeInUp 1s ease;
+                line-height: 1.1;
+            }
+
+            .hero-text .highlight {
+                background: linear-gradient(90deg, #fbbf24, #f59e0b);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+
+            .hero-text p {
+                font-size: 1.3rem;
+                color: rgba(255, 255, 255, 0.95);
+                margin-bottom: 2rem;
+                animation: fadeInUp 1s ease 0.2s backwards;
+            }
+
+            .hero-stats {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2rem;
+                margin-bottom: 2rem;
+                animation: fadeInUp 1s ease 0.4s backwards;
+            }
+
+            .stat-item {
+                text-align: center;
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+                font-weight: 800;
+                color: white;
+                display: block;
+            }
+
+            .stat-label {
+                font-size: 0.9rem;
+                color: rgba(255, 255, 255, 0.8);
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .hero-buttons {
+                display: flex;
+                gap: 1.5rem;
+                animation: fadeInUp 1s ease 0.6s backwards;
+            }
+
+            .cta-button {
+                display: inline-block;
+                padding: 1.2rem 3rem;
+                background: white;
+                color: var(--primary);
+                text-decoration: none;
+                border-radius: 50px;
+                font-weight: 700;
+                font-size: 1.1rem;
+                transition: all 0.3s;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            }
+
+            .cta-button:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            }
+
+            .cta-button-outline {
+                background: transparent;
+                color: white;
+                border: 2px solid white;
+            }
+
+            .cta-button-outline:hover {
+                background: white;
+                color: var(--primary);
+            }
+
+            .hero-image {
+                position: relative;
+                animation: fadeInRight 1s ease 0.4s backwards;
+            }
+
+            @keyframes fadeInRight {
+                from {
+                    opacity: 0;
+                    transform: translateX(50px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+            }
+
+            .hero-img-container {
+                background: rgba(255, 255, 255, 0.1);
+                backdrop-filter: blur(10px);
+                border-radius: 30px;
+                padding: 2rem;
+                border: 2px solid rgba(255, 255, 255, 0.2);
+            }
+
+            .warehouse-illustration {
+                width: 100%;
+                height: 400px;
+                background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05));
+                border-radius: 20px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 8rem;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .warehouse-illustration::before {
+                content: '📦';
+                position: absolute;
+                animation: bounce 2s infinite;
+            }
+
+            @keyframes bounce {
+                0%,
+                100% {
+                    transform: translateY(0);
+                }
+                50% {
+                    transform: translateY(-20px);
+                }
+            }
+
+            /* Marketplaces Section */
+            .marketplaces {
+                padding: 5rem 2rem;
+                background: white;
+            }
+
+            .section-title {
+                text-align: center;
+                font-size: 2.8rem;
+                margin-bottom: 1rem;
+                color: var(--dark);
+                font-weight: 800;
+            }
+
+            .section-subtitle {
+                text-align: center;
+                font-size: 1.2rem;
+                color: var(--gray);
+                margin-bottom: 4rem;
+            }
+
+            .marketplaces-grid {
+                max-width: 1200px;
+                margin: 0 auto;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 2rem;
+            }
+
+            .marketplace-card {
+                background: var(--light);
+                padding: 2rem;
+                border-radius: 20px;
+                text-align: center;
+                transition: all 0.3s;
+                cursor: pointer;
+                border: 2px solid transparent;
+            }
+
+            .marketplace-card:hover {
+                transform: translateY(-10px);
+                border-color: var(--primary);
+                box-shadow: 0 20px 40px rgba(99, 102, 241, 0.15);
+            }
+
+            .marketplace-card .icon {
+                font-size: 3rem;
+                margin-bottom: 1rem;
+                display: block;
+            }
+
+            .marketplace-card h3 {
+                font-size: 1.1rem;
+                color: var(--dark);
+            }
+
+            /* Services Section */
+            .services {
+                padding: 5rem 2rem;
+                background: linear-gradient(180deg, var(--light) 0%, white 100%);
+            }
+
+            .services-grid {
+                max-width: 1400px;
+                margin: 0 auto;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+                gap: 2rem;
+            }
+
+            .service-card {
+                background: white;
+                padding: 2.5rem;
+                border-radius: 25px;
+                box-shadow: 0 5px 30px rgba(0, 0, 0, 0.08);
+                transition: all 0.4s;
+                cursor: pointer;
+                border: 2px solid transparent;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .service-card::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 4px;
+                background: linear-gradient(90deg, var(--primary), var(--secondary));
+                transform: scaleX(0);
+                transition: transform 0.3s;
+            }
+
+            .service-card:hover::before {
+                transform: scaleX(1);
+            }
+
+            .service-card:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+                border-color: var(--primary);
+            }
+
+            .service-icon {
+                width: 70px;
+                height: 70px;
+                background: linear-gradient(135deg, var(--primary), var(--secondary));
+                border-radius: 20px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 2.5rem;
+                margin-bottom: 1.5rem;
+                transition: all 0.3s;
+            }
+
+            .service-card:hover .service-icon {
+                transform: rotate(10deg) scale(1.1);
+            }
+
+            .service-card h3 {
+                font-size: 1.6rem;
+                margin-bottom: 1rem;
+                color: var(--dark);
+            }
+
+            .service-card p {
+                color: var(--gray);
+                line-height: 1.8;
+                margin-bottom: 1.5rem;
+            }
+
+            .service-features {
+                list-style: none;
+            }
+
+            .service-features li {
+                padding: 0.5rem 0;
+                color: var(--gray);
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+            .service-features li::before {
+                content: '✓';
+                color: var(--accent);
+                font-weight: bold;
+                font-size: 1.2rem;
+            }
+
+            /* Stats Section */
+            .stats {
+                padding: 5rem 2rem;
+                background: linear-gradient(135deg, var(--primary), var(--secondary));
+                position: relative;
+                overflow: hidden;
+            }
+
+            .stats::before {
+                content: '';
+                position: absolute;
+                width: 200%;
+                height: 200%;
+                background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+                background-size: 40px 40px;
+                animation: moveGrid 25s linear infinite;
+            }
+
+            .stats-grid {
+                max-width: 1200px;
+                margin: 0 auto;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 3rem;
+                position: relative;
+                z-index: 1;
+            }
+
+            .stat-card {
+                text-align: center;
+                padding: 2rem;
+                background: rgba(255, 255, 255, 0.1);
+                backdrop-filter: blur(10px);
+                border-radius: 20px;
+                border: 2px solid rgba(255, 255, 255, 0.2);
+                transition: all 0.3s;
+            }
+
+            .stat-card:hover {
+                transform: translateY(-10px);
+                background: rgba(255, 255, 255, 0.15);
+            }
+
+            .stat-icon {
+                font-size: 3.5rem;
+                margin-bottom: 1rem;
+            }
+
+            .stat-card .number {
+                font-size: 3.5rem;
+                font-weight: 800;
+                color: white;
+                display: block;
+                margin-bottom: 0.5rem;
+            }
+
+            .stat-card .label {
+                font-size: 1.1rem;
+                color: rgba(255, 255, 255, 0.9);
+                font-weight: 600;
+            }
+
+            .stat-card .description {
+                font-size: 0.9rem;
+                color: rgba(255, 255, 255, 0.7);
+                margin-top: 0.5rem;
+            }
+
+            /* How it Works Section */
+            .how-it-works {
+                padding: 5rem 2rem;
+                background: white;
+            }
+
+            .steps-container {
+                max-width: 1200px;
+                margin: 3rem auto 0;
+            }
+
+            .accordion-item {
+                background: var(--light);
+                margin-bottom: 1.5rem;
+                border-radius: 20px;
+                overflow: hidden;
+                border: 2px solid transparent;
+                transition: all 0.3s;
+            }
+
+            .accordion-item.active {
+                border-color: var(--primary);
+                box-shadow: 0 10px 30px rgba(99, 102, 241, 0.15);
+            }
+
+            .accordion-header {
+                padding: 2rem;
+                cursor: pointer;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 2rem;
+                transition: all 0.3s;
+            }
+
+            .accordion-header:hover {
+                background: rgba(99, 102, 241, 0.05);
+            }
+
+            .step-info {
+                display: flex;
+                align-items: center;
+                gap: 1.5rem;
+                flex: 1;
+            }
+
+            .step-number {
+                width: 60px;
+                height: 60px;
+                background: linear-gradient(135deg, var(--primary), var(--secondary));
+                color: white;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.8rem;
+                font-weight: 700;
+                flex-shrink: 0;
+            }
+
+            .step-title {
+                font-size: 1.5rem;
+                color: var(--dark);
+                font-weight: 700;
+            }
+
+            .accordion-icon {
+                font-size: 1.5rem;
+                color: var(--primary);
+                transition: transform 0.3s;
+            }
+
+            .accordion-item.active .accordion-icon {
+                transform: rotate(180deg);
+            }
+
+            .accordion-content {
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+            }
+
+            .accordion-content-inner {
+                padding: 0 2rem 2rem 8rem;
+                color: var(--gray);
+                line-height: 1.8;
+            }
+
+            /* Contact Section */
+            .contact {
+                padding: 5rem 2rem;
+                background: var(--light);
+            }
+
+            .contact-container {
+                max-width: 1200px;
+                margin: 0 auto;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 4rem;
+            }
+
+            .contact-info {
+                display: flex;
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .contact-item {
+                display: flex;
+                gap: 1.5rem;
+                align-items: flex-start;
+                padding: 2rem;
+                background: white;
+                border-radius: 20px;
+                transition: all 0.3s;
+                cursor: pointer;
+            }
+
+            .contact-item:hover {
+                transform: translateX(10px);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            }
+
+            .contact-icon {
+                width: 60px;
+                height: 60px;
+                background: linear-gradient(135deg, var(--primary), var(--secondary));
+                border-radius: 15px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.8rem;
+                flex-shrink: 0;
+            }
+
+            .contact-details h3 {
+                font-size: 1.3rem;
+                margin-bottom: 0.5rem;
+                color: var(--dark);
+            }
+
+            .contact-details p {
+                color: var(--gray);
+                line-height: 1.6;
+            }
+
+            .contact-form {
+                background: white;
+                padding: 3rem;
+                border-radius: 25px;
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            }
+
+            .form-group {
+                margin-bottom: 1.5rem;
+            }
+
+            .form-group label {
+                display: block;
+                margin-bottom: 0.5rem;
+                font-weight: 600;
+                color: var(--dark);
+            }
+
+            .form-group input,
+            .form-group textarea {
+                width: 100%;
+                padding: 1rem 1.5rem;
+                border: 2px solid #e2e8f0;
+                border-radius: 12px;
+                font-size: 1rem;
+                transition: all 0.3s;
+                font-family: inherit;
+            }
+
+            .form-group input:focus,
+            .form-group textarea:focus {
+                outline: none;
+                border-color: var(--primary);
+                box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+            }
+
+            .form-group textarea {
+                resize: vertical;
+                min-height: 120px;
+            }
+
+            .submit-btn {
+                width: 100%;
+                padding: 1.2rem;
+                background: linear-gradient(135deg, var(--primary), var(--secondary));
+                color: white;
+                border: none;
+                border-radius: 12px;
+                font-size: 1.1rem;
+                font-weight: 700;
+                cursor: pointer;
+                transition: all 0.3s;
+            }
+
+            .submit-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+            }
+
+            /* Modal */
+            .modal {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.7);
+                backdrop-filter: blur(5px);
+                z-index: 2000;
+                align-items: center;
+                justify-content: center;
+                animation: fadeIn 0.3s ease;
+            }
+
+            .modal.active {
+                display: flex;
+            }
+
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                }
+                to {
+                    opacity: 1;
+                }
+            }
+
+            .modal-content {
+                background: white;
+                padding: 3rem;
+                border-radius: 30px;
+                max-width: 500px;
+                width: 90%;
+                position: relative;
+                animation: slideUp 0.3s ease;
+            }
+
+            @keyframes slideUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(50px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .modal-close {
+                position: absolute;
+                top: 1.5rem;
+                right: 1.5rem;
+                font-size: 2rem;
+                cursor: pointer;
+                color: var(--gray);
+                transition: all 0.3s;
+                width: 40px;
+                height: 40px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 50%;
+            }
+
+            .modal-close:hover {
+                background: var(--light);
+                color: var(--dark);
+            }
+
+            .modal-content h2 {
+                margin-bottom: 1.5rem;
+                color: var(--dark);
+            }
+
+            .modal-content p {
+                color: var(--gray);
+                line-height: 1.8;
+                margin-bottom: 1rem;
+            }
+
+            /* Footer */
+            footer {
+                background: var(--dark);
+                color: white;
+                padding: 4rem 2rem 2rem;
+            }
+
+            .footer-content {
+                max-width: 1400px;
+                margin: 0 auto;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 3rem;
+                margin-bottom: 3rem;
+            }
+
+            .footer-section h3 {
+                margin-bottom: 1.5rem;
+                color: white;
+                font-size: 1.3rem;
+            }
+
+            .footer-section p {
+                color: rgba(255, 255, 255, 0.7);
+                line-height: 1.8;
+            }
+
+            .footer-section ul {
+                list-style: none;
+            }
+
+            .footer-section ul li {
+                margin-bottom: 0.8rem;
+            }
+
+            .footer-section a {
+                color: rgba(255, 255, 255, 0.7);
+                text-decoration: none;
+                transition: all 0.3s;
+                display: inline-block;
+            }
+
+            .footer-section a:hover {
+                color: white;
+                transform: translateX(5px);
+            }
+
+            .footer-bottom {
+                text-align: center;
+                padding-top: 2rem;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+                color: rgba(255, 255, 255, 0.5);
+            }
+
+            /* Scroll to top button */
+            .scroll-top {
+                position: fixed;
+                bottom: 2rem;
+                right: 2rem;
+                width: 50px;
+                height: 50px;
+                background: linear-gradient(135deg, var(--primary), var(--secondary));
+                color: white;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s;
+                z-index: 999;
+                font-size: 1.5rem;
+            }
+
+            .scroll-top.visible {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .scroll-top:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+            }
+
+            /* Responsive */
+            @media (max-width: 1024px) {
+                .hero-content {
+                    grid-template-columns: 1fr;
+                }
+
+                .hero-image {
+                    order: -1;
+                }
+
+                .contact-container {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            @media (max-width: 768px) {
+                .burger {
+                    display: flex;
+                }
+
+                .nav-links {
+                    position: fixed;
+                    right: -100%;
+                    top: 80px;
+                    flex-direction: column;
+                    background: white;
+                    width: 100%;
+                    padding: 2rem;
+                    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+                    transition: right 0.3s;
+                    align-items: flex-start;
+                }
+
+                .nav-links.active {
+                    right: 0;
+                }
+
+                .hero-text h1 {
+                    font-size: 2.5rem;
+                }
+
+                .hero-stats {
+                    grid-template-columns: 1fr;
+                    gap: 1rem;
+                }
+
+                .hero-buttons {
+                    flex-direction: column;
+                }
+
+                .section-title {
+                    font-size: 2rem;
+                }
+
+                .accordion-content-inner {
+                    padding: 0 2rem 2rem 2rem;
+                }
+
+                .step-info {
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <a href="#" class="logo">F-Pack</a>
+                <ul class="nav-links">
+                    <li><a href="#marketplaces">Маркетплейсы</a></li>
+                    <li><a href="#services">Услуги</a></li>
+                    <li><a href="#stats">О нас</a></li>
+                    <li><a href="#how-it-works">Как работаем</a></li>
+                    <li><a href="#contact" class="cta-nav">Связаться</a></li>
+                </ul>
+                <div class="burger" onclick="toggleMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <div class="floating-shapes">
+                <div class="shape"></div>
+                <div class="shape"></div>
+                <div class="shape"></div>
+            </div>
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Фулфилмент для <span class="highlight">маркетплейсов</span></h1>
+                    <p>Развиваем и улучшаем селлеров в деле маркетинга и продаж. 5 лет опыта, склад 1000 м² в Московской области.</p>
+
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">4500</span>
+                            <span class="stat-label">Заказов в день</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">99%</span>
+                            <span class="stat-label">Точность</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">12ч</span>
+                            <span class="stat-label">Обработка</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-buttons">
+                        <a href="#contact" class="cta-button">Начать работу</a>
+                        <a href="#how-it-works" class="cta-button cta-button-outline">Как работаем</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-img-container">
+                        <div class="warehouse-illustration"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="marketplaces" id="marketplaces">
+            <h2 class="section-title">Работаем со всеми маркетплейсами</h2>
+            <p class="section-subtitle">Поддерживаем схемы FBO и FBS для максимальной гибкости вашего бизнеса</p>
+            <div class="marketplaces-grid">
+                <div class="marketplace-card" onclick="openModal('wildberries')">
+                    <span class="icon">🛍️</span>
+                    <h3>Wildberries</h3>
+                </div>
+                <div class="marketplace-card" onclick="openModal('ozon')">
+                    <span class="icon">💜</span>
+                    <h3>Ozon</h3>
+                </div>
+                <div class="marketplace-card" onclick="openModal('yandex')">
+                    <span class="icon">🔴</span>
+                    <h3>Яндекс Маркет</h3>
+                </div>
+                <div class="marketplace-card" onclick="openModal('sber')">
+                    <span class="icon">🟢</span>
+                    <h3>Сбер МегаМаркет</h3>
+                </div>
+                <div class="marketplace-card" onclick="openModal('detmir')">
+                    <span class="icon">🧸</span>
+                    <h3>Детский мир</h3>
+                </div>
+                <div class="marketplace-card" onclick="openModal('magnit')">
+                    <span class="icon">🛒</span>
+                    <h3>Магнит</h3>
+                </div>
+                <div class="marketplace-card" onclick="openModal('aliexpress')">
+                    <span class="icon">🌐</span>
+                    <h3>AliExpress</h3>
+                </div>
+                <div class="marketplace-card" onclick="openModal('lamoda')">
+                    <span class="icon">👗</span>
+                    <h3>Lamoda</h3>
+                </div>
+                <div class="marketplace-card" onclick="openModal('limango')">
+                    <span class="icon">🎁</span>
+                    <h3>Limango</h3>
+                </div>
+                <div class="marketplace-card" onclick="openModal('avito')">
+                    <span class="icon">📱</span>
+                    <h3>Avito</h3>
+                </div>
+            </div>
+        </section>
+
+        <section class="services" id="services">
+            <h2 class="section-title">Наши услуги</h2>
+            <p class="section-subtitle">Полный спектр услуг для успешной работы на маркетплейсах</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">📦</div>
+                    <h3>Хранение товаров</h3>
+                    <p>Современный склад класса B площадью 1000 м² с климат-контролем и видеонаблюдением.</p>
+                    <ul class="service-features">
+                        <li>Закрытая охраняемая территория</li>
+                        <li>Система видеонаблюдения 24/7</li>
+                        <li>Контроль температуры и влажности</li>
+                        <li>Пожарная безопасность</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">✅</div>
+                    <h3>Приемка товаров</h3>
+                    <p>Профессиональная приемка с проверкой качества и количества продукции.</p>
+                    <ul class="service-features">
+                        <li>Приемка в любой день недели</li>
+                        <li>Проверка по количеству и качеству</li>
+                        <li>Фотофиксация процесса</li>
+                        <li>Быстрое размещение на складе</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎁</div>
+                    <h3>Упаковка заказов</h3>
+                    <p>Качественная упаковка с соблюдением всех требований маркетплейсов.</p>
+                    <ul class="service-features">
+                        <li>99% точность сборки</li>
+                        <li>Обработка до 4500 заказов в день</li>
+                        <li>Соблюдение стандартов площадок</li>
+                        <li>Брендированная упаковка</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🚚</div>
+                    <h3>Отгрузка</h3>
+                    <p>Оперативная отгрузка заказов на склады маркетплейсов и в службы доставки.</p>
+                    <ul class="service-features">
+                        <li>Среднее время обработки: 12 часов</li>
+                        <li>Доставка в Обухово, Ногинск, Электросталь</li>
+                        <li>Работа с FBO и FBS схемами</li>
+                        <li>Отчетность по отгрузкам</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📊</div>
+                    <h3>Помощь в продажах</h3>
+                    <p>Комплексная поддержка для развития вашего бизнеса на маркетплейсах.</p>
+                    <ul class="service-features">
+                        <li>Создание инфографики товаров</li>
+                        <li>Консультации по продажам</li>
+                        <li>Помощь в маркетинге</li>
+                        <li>Подготовка товара к продаже</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔄</div>
+                    <h3>FBO и FBS</h3>
+                    <p>Работаем по обеим схемам для всех подключенных маркетплейсов.</p>
+                    <ul class="service-features">
+                        <li>FBO - работа со склада маркетплейса</li>
+                        <li>FBS - работа с нашего склада</li>
+                        <li>Гибкое переключение между схемами</li>
+                        <li>Оптимизация логистики</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats" id="stats">
+            <h2 class="section-title" style="color: white">F-Pack в цифрах</h2>
+            <p class="section-subtitle" style="color: rgba(255, 255, 255, 0.9)">5 лет успешной работы на рынке фулфилмента</p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <span class="number">50,000+</span>
+                    <div class="label">Заказов в месяц</div>
+                    <div class="description">От 2500 до 4500 заказов ежедневно</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🤝</div>
+                    <span class="number">7</span>
+                    <div class="label">Активных партнеров</div>
+                    <div class="description">Доверяют нам свою логистику</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏢</div>
+                    <span class="number">1,000 м²</span>
+                    <div class="label">Складская площадь</div>
+                    <div class="description">Современный склад класса B</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <span class="number">16</span>
+                    <div class="label">Сотрудников</div>
+                    <div class="description">Профессиональная команда</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✓</div>
+                    <span class="number">99%</span>
+                    <div class="label">Точность сборки</div>
+                    <div class="description">Минимум ошибок благодаря контролю</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚡</div>
+                    <span class="number">12 часов</span>
+                    <div class="label">Обработка заказа</div>
+                    <div class="description">Быстрая комплектация и отправка</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🛍️</div>
+                    <span class="number">10</span>
+                    <div class="label">Маркетплейсов</div>
+                    <div class="description">FBO и FBS схемы работы</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <span class="number">5 лет</span>
+                    <div class="label">На рынке</div>
+                    <div class="description">С 2020 года помогаем расти бизнесу</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="how-it-works" id="how-it-works">
+            <h2 class="section-title">Как мы работаем</h2>
+            <p class="section-subtitle">Простой и прозрачный процесс сотрудничества</p>
+            <div class="steps-container">
+                <div class="accordion-item" onclick="toggleAccordion(this)">
+                    <div class="accordion-header">
+                        <div class="step-info">
+                            <div class="step-number">1</div>
+                            <h3 class="step-title">Консультация</h3>
+                        </div>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p>Свяжитесь с нами любым удобным способом. Мы проанализируем ваш бизнес, определим объемы и рассчитаем стоимость услуг. Расскажем о возможностях работы по схемам FBO и FBS на всех поддерживаемых маркетплейсах.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item" onclick="toggleAccordion(this)">
+                    <div class="accordion-header">
+                        <div class="step-info">
+                            <div class="step-number">2</div>
+                            <h3 class="step-title">Заключение договора</h3>
+                        </div>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p>Подписываем договор на оказание услуг фулфилмента. Обсуждаем детали работы, согласовываем тарифы и условия. Предоставляем все необходимые документы для начала сотрудничества.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item" onclick="toggleAccordion(this)">
+                    <div class="accordion-header">
+                        <div class="step-info">
+                            <div class="step-number">3</div>
+                            <h3 class="step-title">Приемка товара</h3>
+                        </div>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p>Принимаем вашу продукцию на наш склад в Московской области (село Кудзиново). Проводим тщательную проверку по количеству и качеству, маркируем и размещаем товар на стеллажах. Приемка возможна в любой день недели.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item" onclick="toggleAccordion(this)">
+                    <div class="accordion-header">
+                        <div class="step-info">
+                            <div class="step-number">4</div>
+                            <h3 class="step-title">Обработка заказов</h3>
+                        </div>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p>Комплектуем и упаковываем заказы в соответствии с требованиями каждого маркетплейса. Наша команда из 16 специалистов обрабатывает от 2500 до 4500 заказов ежедневно с точностью 99%. Среднее время обработки заказа - всего 12 часов.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item" onclick="toggleAccordion(this)">
+                    <div class="accordion-header">
+                        <div class="step-info">
+                            <div class="step-number">5</div>
+                            <h3 class="step-title">Отгрузка и доставка</h3>
+                        </div>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p>Отправляем готовые заказы на склады маркетплейсов (FBO) или напрямую покупателям (FBS). Осуществляем доставку в Обухово, Ногинск, Электросталь и другие населенные пункты Московской области. Предоставляем полную отчетность по всем отгрузкам.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item" onclick="toggleAccordion(this)">
+                    <div class="accordion-header">
+                        <div class="step-info">
+                            <div class="step-number">6</div>
+                            <h3 class="step-title">Поддержка и развитие</h3>
+                        </div>
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <p>Помогаем развивать ваш бизнес: создаем инфографику для карточек товаров, консультируем по вопросам продаж и маркетинга. Наша миссия - развитие и улучшение селлеров в деле маркетинга и продаж на маркетплейсах.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <h2 class="section-title">Свяжитесь с нами</h2>
+            <p class="section-subtitle">Готовы ответить на все ваши вопросы</p>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-details">
+                            <h3>Адрес склада</h3>
+                            <p>Московская область<br />село Кудзиново<br />Класс склада: B, площадь 1000 м²</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">⏰</div>
+                        <div class="contact-details">
+                            <h3>График работы</h3>
+                            <p>Понедельник - Пятница: 08:00 - 18:00<br />Суббота: 08:00 - 14:00<br />Воскресенье: выходной</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🚚</div>
+                        <div class="contact-details">
+                            <h3>География доставки</h3>
+                            <p>Обухово, Ногинск, Электросталь<br />и другие населенные пункты<br />Московской области</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">💼</div>
+                        <div class="contact-details">
+                            <h3>Юридическая информация</h3>
+                            <p>ИП Файрузов Денис Фаузитович<br />Торговое название: F-Pack<br />На рынке с 2020 года</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form" onsubmit="handleSubmit(event)">
+                    <h3 style="margin-bottom: 1.5rem">Оставьте заявку</h3>
+                    <div class="form-group">
+                        <label for="name">Ваше имя *</label>
+                        <input type="text" id="name" required placeholder="Иван Иванов" />
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Телефон *</label>
+                        <input type="tel" id="phone" required placeholder="+7 (999) 123-45-67" />
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="ivan@example.com" />
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Ваше сообщение *</label>
+                        <textarea id="message" required placeholder="Расскажите о вашем бизнесе: какой маркетплейс, объемы заказов, какие услуги интересуют..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Отправить заявку</button>
+                    <p style="font-size: 0.85rem; color: var(--gray); margin-top: 1rem; text-align: center">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</p>
+                </form>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>F-Pack</h3>
+                    <p>Профессиональный фулфилмент-центр в Московской области. Развиваем и улучшаем селлеров в деле маркетинга и продаж на маркетплейсах.</p>
+                    <p style="margin-top: 1rem"><strong>На рынке с 2020 года</strong></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Услуги</h3>
+                    <ul>
+                        <li><a href="#services">Хранение товаров</a></li>
+                        <li><a href="#services">Приемка товаров</a></li>
+                        <li><a href="#services">Упаковка заказов</a></li>
+                        <li><a href="#services">Отгрузка FBO/FBS</a></li>
+                        <li><a href="#services">Помощь в продажах</a></li>
+                        <li><a href="#services">Создание инфографики</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Маркетплейсы</h3>
+                    <ul>
+                        <li><a href="#marketplaces">Wildberries</a></li>
+                        <li><a href="#marketplaces">Ozon</a></li>
+                        <li><a href="#marketplaces">Яндекс Маркет</a></li>
+                        <li><a href="#marketplaces">СберМегаМаркет</a></li>
+                        <li><a href="#marketplaces">Детский мир</a></li>
+                        <li><a href="#marketplaces">И другие</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Информация</h3>
+                    <ul>
+                        <li><a href="#stats">О компании</a></li>
+                        <li><a href="#how-it-works">Как мы работаем</a></li>
+                        <li><a href="#contact">Контакты</a></li>
+                    </ul>
+                    <p style="margin-top: 1.5rem; font-size: 0.9rem">
+                        <strong>ИП Файрузов Денис Фаузитович</strong><br />
+                        Московская область, село Кудзиново
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 F-Pack. Все права защищены.</p>
+            </div>
+        </footer>
+
+        <!-- Modal -->
+        <div class="modal" id="modal">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal()">&times;</span>
+                <h2 id="modal-title">Маркетплейс</h2>
+                <p id="modal-description">Информация о работе с маркетплейсом</p>
+            </div>
+        </div>
+
+        <!-- Scroll to top -->
+        <div class="scroll-top" id="scrollTop" onclick="scrollToTop()">↑</div>
+
+        <script>
+            // Toggle mobile menu
+            function toggleMenu() {
+                const navLinks = document.querySelector('.nav-links');
+                navLinks.classList.toggle('active');
+            }
+
+            // Close mobile menu when clicking on a link
+            document.querySelectorAll('.nav-links a').forEach((link) => {
+                link.addEventListener('click', () => {
+                    document.querySelector('.nav-links').classList.remove('active');
+                });
+            });
+
+            // Smooth scrolling
+            document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start',
+                        });
+                    }
+                });
+            });
+
+            // Header scroll effect
+            let lastScroll = 0;
+            window.addEventListener('scroll', () => {
+                const header = document.querySelector('header');
+                const scrollTop = document.getElementById('scrollTop');
+                const currentScroll = window.pageYOffset;
+
+                if (currentScroll > 100) {
+                    header.style.boxShadow = '0 5px 30px rgba(0,0,0,0.15)';
+                    scrollTop.classList.add('visible');
+                } else {
+                    header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.08)';
+                    scrollTop.classList.remove('visible');
+                }
+
+                lastScroll = currentScroll;
+            });
+
+            // Scroll to top
+            function scrollToTop() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth',
+                });
+            }
+
+            // Accordion
+            function toggleAccordion(item) {
+                const content = item.querySelector('.accordion-content');
+                const isActive = item.classList.contains('active');
+
+                // Close all accordions
+                document.querySelectorAll('.accordion-item').forEach((accordion) => {
+                    accordion.classList.remove('active');
+                    accordion.querySelector('.accordion-content').style.maxHeight = null;
+                });
+
+                // Open clicked accordion if it wasn't active
+                if (!isActive) {
+                    item.classList.add('active');
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                }
+            }
+
+            // Modal
+            const modalData = {
+                wildberries: {
+                    title: 'Wildberries',
+                    description: 'Работаем с крупнейшим маркетплейсом России по схемам FBO (со склада WB) и FBS (с нашего склада). Обеспечиваем быструю обработку заказов и соблюдение всех требований площадки.',
+                },
+                ozon: {
+                    title: 'Ozon',
+                    description: 'Полная поддержка работы с Ozon: FBO и FBS схемы. Помогаем с маркировкой товаров, упаковкой по стандартам площадки и своевременной отгрузкой на склады Ozon.',
+                },
+                yandex: {
+                    title: 'Яндекс Маркет',
+                    description: 'Профессиональная работа с Яндекс.Маркет по схемам FBY и FBS. Обеспечиваем качественную комплектацию и упаковку заказов для быстрой доставки покупателям.',
+                },
+                sber: {
+                    title: 'СберМегаМаркет',
+                    description: 'Работаем с СберМегаМаркет по схеме FBS. Обрабатываем заказы с учетом особенностей площадки и требований к упаковке для сохранности товаров при доставке.',
+                },
+                detmir: {
+                    title: 'Детский мир',
+                    description: 'Специализируемся на работе с детскими товарами. Обеспечиваем особо бережную упаковку и соблюдение всех стандартов безопасности при работе с Детским миром.',
+                },
+                magnit: {
+                    title: 'Магнит Доставка',
+                    description: 'Работаем с сервисом доставки Магнит. Обеспечиваем быструю обработку продуктовых и непродуктовых заказов с соблюдением сроков годности и условий хранения.',
+                },
+                aliexpress: {
+                    title: 'AliExpress Россия',
+                    description: 'Поддержка работы с AliExpress Россия. Помогаем российским продавцам эффективно работать на платформе с качественной логистикой и обработкой заказов.',
+                },
+                lamoda: {
+                    title: 'Lamoda',
+                    description: 'Работаем с модным маркетплейсом Lamoda. Обеспечиваем бережную упаковку одежды, обуви и аксессуаров с соблюдением всех требований площадки к презентации товаров.',
+                },
+                limango: {
+                    title: 'Limango',
+                    description: 'Сотрудничаем с Limango Pro. Обрабатываем заказы семейных товаров с учетом специфики площадки и требований к упаковке детских и взрослых товаров.',
+                },
+                avito: {
+                    title: 'Avito',
+                    description: 'Помогаем продавцам на Avito с хранением и отправкой товаров. Обеспечиваем быструю обработку заказов и доставку покупателям в Московской области.',
+                },
+            };
+
+            function openModal(marketplace) {
+                const modal = document.getElementById('modal');
+                const data = modalData[marketplace];
+
+                if (data) {
+                    document.getElementById('modal-title').textContent = data.title;
+                    document.getElementById('modal-description').textContent = data.description;
+                    modal.classList.add('active');
+                }
+            }
+
+            function closeModal() {
+                document.getElementById('modal').classList.remove('active');
+            }
+
+            // Close modal on outside click
+            document.getElementById('modal').addEventListener('click', function (e) {
+                if (e.target === this) {
+                    closeModal();
+                }
+            });
+
+            // Close modal on ESC key
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    closeModal();
+                }
+            });
+
+            // Form submission
+            function handleSubmit(e) {
+                e.preventDefault();
+
+                const name = document.getElementById('name').value;
+                const phone = document.getElementById('phone').value;
+                const email = document.getElementById('email').value;
+                const message = document.getElementById('message').value;
+
+                // Here you would normally send data to your server
+                console.log('Form submitted:', { name, phone, email, message });
+
+                alert('Спасибо за заявку! Мы свяжемся с вами в ближайшее время.');
+                e.target.reset();
+            }
+
+            // Intersection Observer for animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -100px 0px',
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe elements for animation
+            document.querySelectorAll('.service-card, .marketplace-card, .stat-card, .contact-item').forEach((el) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'all 0.6s ease';
+                observer.observe(el);
+            });
+
+            // Counter animation for stats
+            function animateCounter(element, target, duration = 2000) {
+                const start = 0;
+                const increment = target / (duration / 16);
+                let current = start;
+
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        element.textContent = target.toLocaleString();
+                        clearInterval(timer);
+                    } else {
+                        element.textContent = Math.floor(current).toLocaleString();
+                    }
+                }, 16);
+            }
+
+            // Animate counters when stats section is visible
+            const statsObserver = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            const numbers = entry.target.querySelectorAll('.number');
+                            numbers.forEach((num) => {
+                                const text = num.textContent;
+                                const value = parseInt(text.replace(/[^0-9]/g, ''));
+                                if (!isNaN(value) && value > 0) {
+                                    num.textContent = '0';
+                                    setTimeout(() => {
+                                        animateCounter(num, value);
+                                    }, 200);
+                                }
+                            });
+                            statsObserver.unobserve(entry.target);
+                        }
+                    });
+                },
+                { threshold: 0.3 }
+            );
+
+            const statsSection = document.querySelector('.stats-grid');
+            if (statsSection) {
+                statsObserver.observe(statsSection);
+            }
+
+            // Open first accordion by default
+            window.addEventListener('load', () => {
+                const firstAccordion = document.querySelector('.accordion-item');
+                if (firstAccordion) {
+                    toggleAccordion(firstAccordion);
+                }
+            });
+        </script>
+    </body>
+</html>
